@@ -62,6 +62,8 @@ A PR ainda exibe hashes de uma execução anterior (#7). O manifesto de release 
 
 ### A6 — QA de Android/Windows, tema e acessibilidade por perfil pendentes
 
+**Especificação permitida concluída nesta rodada:** [Matriz preliminar de temas acessíveis](NEXGRANA_TEMAS_ACESSIVEIS_SPEC.md) em estado DRAFT; não altera o aplicativo e não substitui mock interativo ou revisão visual. A implementação permanece bloqueada até QA tela a tela.
+
 **Prioridade: bloqueia aceite funcional/visual.** A tela de transações não foi exercitada em telefone Android. A fonte tem três presets de aparência, sem configuração de tema vinculada ao perfil ativo; a persistência observada é por usuário/domicílio. Isso não satisfaz um requisito que exija preferência individual por perfil. A revisão visual deve confirmar contraste, escala, leitor de tela, teclado, rotação e navegação por toque. A especificação do tema pode avançar; a implementação permanece dependente do gate de QA indicado na solicitação.
 
 ## Próximas ações para o responsável e para o próximo Codex
