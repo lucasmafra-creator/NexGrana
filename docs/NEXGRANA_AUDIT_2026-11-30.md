@@ -76,3 +76,8 @@ A PR ainda exibe hashes de uma execução anterior (#7). O manifesto de release 
 6. Comparar a base da PR com main e só então iniciar outra rodada completa de CI, homologação e decisão de release.
 
 **Estado final: NO-GO para release.** O teste unitário da continuidade mensal passou; os bloqueios acima continuam abertos e nenhum deles foi mascarado como concluído.
+
+
+### A7 — Descoberta de importação de extratos sem evidência compatível com o status concluído
+
+**Estado: PARTIAL, pendente de revisão.** O prompt de backlog marca a descoberta como concluída sem link de evidência. No snapshot, encontrei uma menção genérica a importação/deduplicação, mas não o pacote de aceite (formatos, fluxo, protótipo, modelo, acesso por perfil, retenção e testes). A tarefa agora tem [documento de descoberta](NEXGRANA_IMPORTACAO_EXTRATOS_DISCOVERY.md) e [protótipo responsivo estático](prototypes/importacao_extratos_demo.html), ambos com dados sintéticos. CSV-first é recomendação provisória; OFX fica para etapa posterior após verificar parser compatível com Android/Windows. Nenhum parser, teste de aplicativo, fixture real, migração ou armazenamento foi implementado. Revisão UX/Segurança, validação com fixtures sintéticas e parecer de privacidade/jurídico continuam pendentes antes de produção.
