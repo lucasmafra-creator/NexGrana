@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protótipo NexGrana — Revisão de extrato sintético</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080F21;
+      --surface: #101A31;
+      --surface-2: #17243F;
+      --line: #2B3C68;
+      --text: #F5F7FF;
+      --muted: #C2CAE0;
+      --purple: #7459FF;
+      --cyan: #23D5F3;
+      --warning: #FFB020;
+      --danger: #FF6B6B;
+      --radius: 18px;
+      font-family: Inter, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px;
+      background: radial-gradient(ellipse at 88% 0%, #191847 0%, var(--bg) 43%);
+      color: var(--text);
+    }
+    button, select { font: inherit; }
+    button:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+    .shell { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark {
+      display: grid; place-items: center; width: 44px; height: 44px;
+      border-radius: 14px; background: var(--purple); font-weight: 800;
+    }
+    .brand small, .subtle { color: var(--muted); }
+    .demo-pill {
+      border: 1px solid var(--cyan); border-radius: 999px; padding: 8px 12px;
+      color: #A8F0FF; font-size: 12px; font-weight: 700; letter-spacing: .06em;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.03em; }
+    h2 { margin: 0 0 8px; font-size: 18px; }
+    p { line-height: 1.55; }
+    .lead { max-width: 720px; color: var(--muted); }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin: 24px 0;
+    }
+    .step {
+      border: 1px solid var(--line); background: rgba(16,26,49,.84);
+      padding: 12px; border-radius: 12px; color: var(--muted); font-size: 13px;
+    }
+    .step b { color: var(--text); margin-right: 6px; }
+    .step.current { border-color: var(--purple); box-shadow: inset 0 0 0 1px var(--purple); }
+    .grid { display: grid; grid-template-columns: 1fr 1.55fr; gap: 16px; }
+    .card {
+      min-width: 0; border: 1px solid var(--line); border-radius: var(--radius);
+      background: rgba(16,26,49,.96); padding: 20px;
+    }
+    .label { display: block; margin: 14px 0 7px; font-weight: 650; }
+    .select {
+      width: 100%; padding: 12px; color: var(--text); background: var(--surface-2);
+      border: 1px solid #7180A9; border-radius: 10px;
+    }
+    .file {
+      border: 1px dashed #8797C2; border-radius: 14px; padding: 18px;
+      margin: 16px 0; color: var(--muted); background: #0D1730;
+    }
+    .file strong { display: block; color: var(--text); margin-bottom: 5px; }
+    .sample {
+      border-radius: 12px; padding: 12px; background: var(--surface-2);
+      margin-top: 12px; font-size: 13px;
+    }
+    .summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 16px 0; }
+    .metric {
+      border: 1px solid var(--line); padding: 12px; border-radius: 12px;
+      background: #0D1730;
+    }
+    .metric small { color: var(--muted); display: block; margin-bottom: 5px; }
+    .metric strong { font-size: 16px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13px; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); background: #0D1730; font-size: 12px; }
+    tr:last-child td { border-bottom: 0; }
+    .amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px; border-radius: 99px;
+      padding: 5px 8px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .tag::before { content: "•"; font-size: 15px; line-height: 8px; }
+    .review { color: #FFE1A1; background: #332A16; border: 1px solid #8A611F; }
+    .duplicate { color: #FFD2D2; background: #351C28; border: 1px solid #9C4452; }
+    .actions {
+      display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px;
+      margin-top: 18px;
+    }
+    .btn {
+      min-height: 48px; border: 1px solid #7180A9; border-radius: 12px;
+      padding: 0 16px; color: var(--text); background: #17243F; cursor: pointer;
+    }
+    .btn.primary { background: var(--purple); border-color: var(--purple); font-weight: 750; }
+    .btn[disabled] { opacity: .65; cursor: default; }
+    .notice {
+      border-left: 4px solid var(--cyan); padding: 12px 14px; background: #102536;
+      border-radius: 8px; color: #D9F7FF; font-size: 13px; margin-top: 16px;
+    }
+    .footer { color: var(--muted); font-size: 12px; margin-top: 18px; }
+    @media (max-width: 760px) {
+      body { padding: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .summary { grid-template-columns: 1fr 1fr; }
+      .step { min-height: 48px; }
+      .card { padding: 16px; }
+      .top { align-items: flex-start; }
+      .demo-pill { font-size: 10px; }
+    }
+    @media (max-width: 420px) {
+      .summary { grid-template-columns: 1fr; }
+      .brand small { max-width: 170px; display: block; }
+      .actions { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">N</div>
+        <div><strong>NexGrana</strong><br><small>Importação assistida</small></div>
+      </div>
+      <span class="demo-pill">DADOS SINTÉTICOS</span>
+    </header>
+
+    <h1>Revise antes de adicionar</h1>
+    <p class="lead">Confira a conta, o perfil e as linhas reconhecidas. Nenhum lançamento será salvo até você aprovar esta revisão.</p>
+
+    <nav class="steps" aria-label="Etapas da importação">
+      <div class="step"><b>1</b> Arquivo</div>
+      <div class="step"><b>2</b> Colunas</div>
+      <div class="step current" aria-current="step"><b>3</b> Revisar</div>
+      <div class="step"><b>4</b> Confirmar</div>
+    </nav>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="source-title">
+        <h2 id="source-title">Origem e perfil</h2>
+        <p class="subtle">A importação fica restrita ao perfil escolhido.</p>
+
+        <label class="label" for="account">Conta de demonstração</label>
+        <select class="select" id="account">
+          <option>Conta sintética — final 0000</option>
+        </select>
+
+        <label class="label" for="member">Adicionar ao perfil</label>
+        <select class="select" id="member">
+          <option>Perfil de demonstração</option>
+        </select>
+
+        <div class="file" role="note">
+          <strong>extrato_sintetico.csv</strong>
+          Formato CSV • 3 linhas • novembro de 2026<br>
+          O arquivo original não é enviado nem armazenado na nuvem.
+        </div>
+
+        <div class="sample">
+          <strong>Mapeamento confirmado</strong><br>
+          Data → data da transação<br>
+          Histórico → descrição<br>
+          Valor → valor assinado
+        </div>
+
+        <div class="notice">
+          O saldo do extrato será usado apenas para conferência. O saldo do NexGrana continua sendo calculado pelos lançamentos aprovados.
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="review-title">
+        <h2 id="review-title">Prévia da revisão</h2>
+        <div class="summary">
+          <div class="metric"><small>Linhas válidas</small><strong>2 de 3</strong></div>
+          <div class="metric"><small>Entradas sintéticas</small><strong>R$ 250,00</strong></div>
+          <div class="metric"><small>Saídas sintéticas</small><strong>R$ 42,80</strong></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Descrição</th><th>Perfil</th><th class="amount">Valor</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>26/11/2026</td><td>Compra exemplo A</td><td>Demo</td><td class="amount">−R$ 42,80</td><td><span class="tag review">Revisar</span></td></tr>
+              <tr><td>28/11/2026</td><td>Crédito exemplo B</td><td>Demo</td><td class="amount">+R$ 250,00</td><td><span class="tag review">Revisar</span></td></tr>
+              <tr><td>26/11/2026</td><td>Compra exemplo C</td><td>Demo</td><td class="amount">−R$ 42,80</td><td><span class="tag duplicate">Possível duplicata</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="footer">A terceira linha não foi descartada: data e valor iguais são apenas um alerta. Verifique se são duas compras legítimas.</p>
+        <div class="actions">
+          <button class="btn" type="button">Voltar às colunas</button>
+          <button class="btn" type="button">Cancelar</button>
+          <button class="btn primary" type="button" disabled>Confirmar 2 linhas revisadas</button>
+        </div>
+        <p class="footer">Protótipo estático para discussão. Os controles não leem arquivos nem gravam dados.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
