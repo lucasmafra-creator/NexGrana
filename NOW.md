@@ -26,3 +26,10 @@
 O relatório detalhado está em [docs/NEXGRANA_AUDIT_2026-11-30.md](docs/NEXGRANA_AUDIT_2026-11-30.md). O procedimento reutilizável está em [.agents/skills/nexgrana-review/SKILL.md](.agents/skills/nexgrana-review/SKILL.md).
 
 Este arquivo foi criado porque NOW.md não existia na branch avaliada. Os documentos históricos existentes foram preservados. Os três arquivos foram registrados em uma branch de auditoria baseada no SHA auditado, sem atualizar a PR #1 e sem solicitar uma nova execução de build.
+
+
+## Temas acessíveis — etapa de especificação
+
+- **ESPECIFICAÇÃO: PASS (DRAFT).** Matriz de presets, opções de aparência, regras de semântica/contraste e proposta de persistência por perfil registradas em [docs/NEXGRANA_TEMAS_ACESSIVEIS_SPEC.md](docs/NEXGRANA_TEMAS_ACESSIVEIS_SPEC.md).
+- **IMPLEMENTAÇÃO: BLOCKED.** Não alterar UI antes de concluir QA tela a tela Android/Windows e validar tokens, acessibilidade e isolamento entre perfis.
+- **EVIDÊNCIA VISUAL: NOT RUN.** Não houve mock interativo, inspeção de cada tela ou validação em dispositivo.
