@@ -33,3 +33,12 @@ Este arquivo foi criado porque NOW.md não existia na branch avaliada. Os docume
 - **ESPECIFICAÇÃO: PASS (DRAFT).** Matriz de presets, opções de aparência, regras de semântica/contraste e proposta de persistência por perfil registradas em [docs/NEXGRANA_TEMAS_ACESSIVEIS_SPEC.md](docs/NEXGRANA_TEMAS_ACESSIVEIS_SPEC.md).
 - **IMPLEMENTAÇÃO: BLOCKED.** Não alterar UI antes de concluir QA tela a tela Android/Windows e validar tokens, acessibilidade e isolamento entre perfis.
 - **EVIDÊNCIA VISUAL: NOT RUN.** Não houve mock interativo, inspeção de cada tela ou validação em dispositivo.
+
+
+## Importação assistida de extratos — avanço parcial
+
+- A tarefa constava como concluída no backlog anexado, mas a fonte não apresentou evidência que cobrisse o aceite inteiro.
+- **PARTIAL:** [documento de descoberta](docs/NEXGRANA_IMPORTACAO_EXTRATOS_DISCOVERY.md) cobre formatos recomendados, fluxo sem escrita automática, modelo conceitual, acesso por perfil, privacidade, retenção e plano de testes.
+- **PROTÓTIPO:** [HTML responsivo estático](docs/prototypes/importacao_extratos_demo.html), com dados sintéticos; não lê arquivos, não executa parser e não grava dados.
+- **BLOCKED:** validar formato e parser com fixtures sintéticas e compatibilidade Android/Windows; revisão UX/Segurança e parecer jurídico/privacidade ainda necessários.
+- **NOT RUN:** testes de aplicação, RLS, fixtures de banco, QA Android/Windows e qualquer migração.
